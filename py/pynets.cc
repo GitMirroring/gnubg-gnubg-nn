@@ -21,7 +21,7 @@
 #include "config.h"
 #endif
 
-#include "Python.h"
+#include <Python.h>
 
 #include "pynets.h"
 #include "pygnubg.h"
@@ -49,10 +49,7 @@ net_dealloc(NetObject* const self)
 }
 
 PyTypeObject Net_Type = {
-	/* The ob_type field must be initialized in the module init function
-	 * to be portable to Windows without using C++. */
-	PyObject_HEAD_INIT(&PyType_Type)
-	0,			/*ob_size*/
+	PyVarObject_HEAD_INIT(&PyType_Type, 0)
 	"bgnet.net", 		/*tp_name*/
 	sizeof(NetObject),	/*tp_basicsize*/
 	0,			/*tp_itemsize*/
@@ -107,7 +104,7 @@ PyTypeObject Net_Type = {
 static inline bool
 isNet(const PyObject* const o)
 {
-  return o->ob_type == &Net_Type;
+  return Py_TYPE(o) == &Net_Type;
 }
 
 
@@ -510,7 +507,7 @@ static PyMethodDef net_methods[] = {
 void
 initnet(void)
 {
-  // noddy_NoddyType.ob_type = &PyType_Type;
+  // Py_TYPE(noddy_NoddyType) = &PyType_Type;
      
   Py_InitModule("bgnet", net_methods);
 

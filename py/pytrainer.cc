@@ -17,7 +17,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  *
  */
-#include "Python.h"
+#include <Python.h>
 
 #if HAVE_CONFIG_H
 #include "config.h"
@@ -248,10 +248,7 @@ xx_getattr(PyObject* dp, char *name)
 }
 
 PyTypeObject Trainer_Type = {
-	/* The ob_type field must be initialized in the module init function
-	 * to be portable to Windows without using C++. */
-	PyObject_HEAD_INIT(&PyType_Type)
-	0,			/*ob_size*/
+	PyVarObject_HEAD_INIT(&PyType_Type, 0)
 	"gnubg.trainer", 	/*tp_name*/
 	sizeof(TrainerObject),	/*tp_basicsize*/
 	0,			/*tp_itemsize*/
@@ -307,7 +304,7 @@ PyTypeObject Trainer_Type = {
 static PyObject*
 trainer_errors(PyObject* self, PyObject*)
 {
-  {                               assert( self->ob_type == &Trainer_Type ); }
+  {                               assert( Py_TYPE(self) == &Trainer_Type ); }
 
   Trainer& t = *static_cast<TrainerObject*>(self)->trainer;
 
@@ -323,7 +320,7 @@ trainer_errors(PyObject* self, PyObject*)
 static PyObject*
 trainer_train(PyObject* self, PyObject* args)
 {
-  {                                 assert( self->ob_type == &Trainer_Type ); }
+  {                                 assert( Py_TYPE(self) == &Trainer_Type ); }
 
   Trainer& t = *static_cast<TrainerObject*>(self)->trainer;
   

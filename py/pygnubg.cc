@@ -18,7 +18,7 @@
  *
  */
 
-#include "Python.h"
+#include <Python.h>
 
 #if HAVE_CONFIG_H
 #include "config.h"

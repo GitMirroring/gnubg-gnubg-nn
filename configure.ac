@@ -1,7 +1,6 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-AC_REVISION($Revision: 1.8 $)
 AC_INIT([gnubg-nn], [0.17], [bug-gnubg@gnu.org])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([py/pygnubg.cc])
@@ -93,7 +92,7 @@ dnl
 
 AX_PYTHON_DEFAULT()
 AX_PYTHON_WITH()
-AX_PYTHON_VERSION_ENSURE([2.2])
+AX_PYTHON_VERSION_ENSURE([2.6])
 AX_PYTHON_CSPEC
 AX_PYTHON_LSPEC
 if test "x$ax_python_cspec" == "x"; then

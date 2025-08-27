@@ -23,7 +23,7 @@
 #if !defined( PYGNUBG_H )
 #define PYGNUBG_H
 
-#include "Python.h"
+#include <Python.h>
 
 namespace BG {
 typedef int Board[2][25];
